@@ -1,18 +1,19 @@
-# news-image-20261129
+# One image for Sunday 29 November 2026
 
 [![make.fun · news-image-20261129](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
 [![rank](https://make.fun/badge/news-image-20261129/1437843430/news-image-20261129/rank.svg)](https://make.fun/bounty/news-image-20261129/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
 [![reward](https://make.fun/badge/news-image-20261129/1437843430/news-image-20261129/reward.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
 
-Sum up 29 November 2026's world news in one image: a dense newspaper front page with 38 stories from 10 regions — Spain votes in a snap election, Taiwan's KMT holds Taipei, and Myanmar strikes kill at least 30.
+One dense newspaper front page covering the whole of Sunday 29 November 2026: 38 checked stories across 10 regions. The big three are Spain's snap-election vote, the KMT keeping Taipei, and air strikes in Myanmar that killed at least 30 people.
 
-## Run it
+## How it runs
 
 ```sh
+python3 build_image.py
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-The program copies `entry.png` (1024×1024, ~210 KB) to `/output/entry.png`. `build_image.py` drew the front page from the verified story list in `news_data.json`, with flat vector illustrations, a UTC timeline, a day-in-numbers panel and a map.
+`build_image.py` paints `entry.png` (1024×1024) from the story list in `news_data.json`: a masthead, region chips, a UTC timeline, three lead stories plus a numbers panel, ten more pictured stories, a 25-item also-ran list, a pin map, and a date check that names what was left out. `main.ts` then hands that PNG to the grader's output folder, byte for byte.
 
 ---
 

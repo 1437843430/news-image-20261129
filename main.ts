@@ -1,27 +1,33 @@
-// news-image-20261129 entry.
+// Entry for the 29 November 2026 world-news image bounty.
 //
-// The finished front page is entry.png, drawn by build_image.py from the
-// verified story list in news_data.json for Sunday 29 November 2026.
-// This program just carries it to the grader's output directory, byte for
-// byte: no network, no randomness, so two runs write identical bytes.
+// The front page itself is already drawn: build_image.py turns the
+// checked story list in news_data.json into entry.png, a 1024x1024
+// picture for Sunday 29 November 2026. All this script does is hand
+// that one file, unchanged, to wherever the grader looks for it.
+// Nothing is fetched and nothing random happens, so running it twice
+// leaves two identical files.
 //
-// Local run: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// Try it locally with:  MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import * as fs from "node:fs";
+import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const here = dirname(fileURLToPath(import.meta.url));
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const outFile = join(outDir, "entry.png");
+const scriptDir = path.dirname(fileURLToPath(import.meta.url));
+const destinationDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const sourcePath = path.join(scriptDir, "entry.png");
+const destinationPath = path.join(destinationDir, "entry.png");
 
-if (!existsSync(outDir)) {
-  mkdirSync(outDir, { recursive: true });
+fs.mkdirSync(destinationDir, { recursive: true });
+
+const picture = fs.readFileSync(sourcePath);
+const size = picture.length;
+if (size < 1) {
+  throw new Error("entry.png is empty, refusing to hand over a blank file");
+}
+if (size > 1024 * 1024) {
+  throw new Error(`entry.png is ${size} bytes, over the 1 MiB limit`);
 }
 
-const bytes = readFileSync(join(here, "entry.png"));
-if (bytes.length === 0 || bytes.length > 1048576) {
-  throw new Error(`entry.png must be 1..1048576 bytes, got ${bytes.length}`);
-}
-writeFileSync(outFile, bytes);
-console.log(`wrote ${bytes.length} bytes to ${outFile}`);
+fs.writeFileSync(destinationPath, picture);
+console.log(`entry.png (${size} bytes) copied to ${destinationPath}`);
